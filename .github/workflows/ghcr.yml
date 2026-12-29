@@ -22,6 +22,8 @@ jobs:
           docker run --rm "$IMAGE:test" --help
           docker run --rm -i "$IMAGE:test" - < examples/contacts.csv
           docker run --rm -i "$IMAGE:test" - --fix-typos --drop-role < examples/contacts.csv
+          docker run --rm "$IMAGE:test" | grep -q "Usage"
+          docker run --rm -i "$IMAGE:test" < examples/contacts.csv 2>&1 | grep -q "checked 10, valid 6"
           docker run --rm --entrypoint id "$IMAGE:test"
       - uses: docker/login-action@v3
         with:

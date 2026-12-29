@@ -8,4 +8,3 @@ COPY src ./src
 COPY bin ./bin
 USER node
 ENTRYPOINT ["node", "/app/bin/email-dedup.js"]
-CMD ["--help"]

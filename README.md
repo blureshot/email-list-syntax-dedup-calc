@@ -63,6 +63,7 @@ Public image (`node:20-alpine`, runs as a non-root user, no network needed):
 
 ```sh
 docker run --rm ghcr.io/blureshot/email-list-syntax-dedup-calc --help
+docker run --rm -i ghcr.io/blureshot/email-list-syntax-dedup-calc < list.csv
 docker run --rm -i ghcr.io/blureshot/email-list-syntax-dedup-calc - < list.csv > clean.csv
 docker run --rm -i ghcr.io/blureshot/email-list-syntax-dedup-calc - --fix-typos --drop-role < list.csv > clean.csv
 ```
