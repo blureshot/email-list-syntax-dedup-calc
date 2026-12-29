@@ -1,0 +1,11 @@
+name,email,company
+Jane Doe,Jane.Doe@Example.com,Acme
+Jane D.,  jane.doe@example.com ,Acme
+Bob Stone,bob@gmial.com,Stone Ltd
+Info box,info@example.org,Example Org
+Broken,carol@@example.com,
+Dot,dave.@example.com,
+"Smith, Ann",ann.smith@example.net,"Smith & Co"
+Support,support@example.net,
+No domain,eve@localhost,
+Typo TLD,frank@yahoo.con,

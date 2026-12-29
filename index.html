@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Email list cleaner (offline): syntax check, dedup, role addresses, domain typos</title>
+<meta name="description" content="Paste an email list or CSV and clean it in your browser: RFC syntax check, duplicate removal after trimming and lowercasing, role address flags (info@, admin@, support@), domain typo hints (gmial.com, gmai.com) and a clean CSV download. No upload, no SMTP, no network.">
+<link rel="canonical" href="https://blureshot.github.io/email-list-syntax-dedup-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b6bcb'/%3E%3Cpath d='M3 5h10v7H3zM3 5l5 4 5-4' stroke='%23fff' stroke-width='1.3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Email list cleaner: syntax, duplicates, role addresses, typos</h1>
+  <p class="lead">Paste a list of addresses or a CSV export with an email column. The page checks syntax, removes duplicates (case and spaces ignored), flags role addresses and common domain typos, and gives you a clean CSV. Your list stays in this tab: no upload, no requests, and no mail server is contacted, so it cannot tell whether a mailbox exists.</p>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>Your list</h2>
+    <label>Addresses or CSV<textarea id="in" spellcheck="false">name,email,company
+Jane Doe,Jane.Doe@Example.com,Acme
+Jane D.,  jane.doe@example.com ,Acme
+Bob Stone,bob@gmial.com,Stone Ltd
+Info box,info@example.org,Example Org
+Broken,carol@@example.com,
+Dot,dave.@example.com,
+"Smith, Ann",ann.smith@example.net,"Smith &amp; Co"
+Support,support@example.net,
+No domain,eve@localhost,
+Typo TLD,frank@yahoo.con,</textarea></label>
+    <label>Email column (optional, name or number)<input id="col" value="" placeholder="detected automatically"></label>
+    <label class="check"><input type="checkbox" id="fix"> Fix common domain typos</label>
+    <label class="check"><input type="checkbox" id="role"> Leave role addresses out</label>
+    <label class="check"><input type="checkbox" id="droptypo"> Leave suspected typos out</label>
+  </section>
+  <section class="card">
+    <h2>Summary</h2>
+    <dl class="kv" id="stats"></dl>
+    <p class="msg" id="src"></p>
+    <label>Clean CSV<textarea id="out" readonly spellcheck="false"></textarea></label>
+    <p><a id="dl" download="clean-emails.csv" href="#">Download clean CSV</a> · <a id="dlr" download="email-report.csv" href="#">Download line report</a></p>
+  </section>
+  <section class="card wide">
+    <h2>Lines that need a look</h2>
+    <table id="tbl"><thead><tr><th>Line</th><th>Address</th><th>Status</th><th>Note</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<footer>
+  <p>MIT licensed, source on <a href="https://github.com/blureshot/email-list-syntax-dedup-calc">GitHub</a>. Command line version: <code>email-dedup</code>. Syntax is only the first step; to check whether each mailbox actually accepts mail, <a href="https://veribulk.com/?utm_source=github&amp;utm_campaign=email-syntax-dedup" rel="noopener">VeriBulk</a> verifies lists.</p>
+</footer>
+<script src="src/emails.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

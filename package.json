@@ -1,0 +1,11 @@
+{
+  "name": "email-list-syntax-dedup-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline email list cleaner: RFC syntax check, duplicate removal after trimming and lowercasing, role address flags (info@, admin@, support@), common domain typo hints (gmial.com -> gmail.com) and clean CSV export. Browser page and Node CLI, no dependencies, no SMTP.",
+  "license": "MIT",
+  "bin": { "email-dedup": "bin/email-dedup.js" },
+  "main": "src/emails.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js", "start": "node bin/email-dedup.js examples/contacts.csv" }
+}
